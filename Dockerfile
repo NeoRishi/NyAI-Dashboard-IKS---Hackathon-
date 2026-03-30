@@ -5,8 +5,11 @@ WORKDIR /app
 # Copy backend
 COPY backend/ .
 
-# Install Python deps
-RUN pip install --no-cache-dir fastapi uvicorn[standard]
+# Install Python deps from requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Ensure the local nyai package is importable from /app
+ENV PYTHONPATH=/app
 
 # Expose port
 EXPOSE 8000
