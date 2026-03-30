@@ -5,6 +5,9 @@ WORKDIR /app
 # Copy backend
 COPY backend/ .
 
+# Ensure local packages (e.g. nyai/) are importable
+ENV PYTHONPATH=/app
+
 # Install Python deps
 RUN pip install --no-cache-dir fastapi uvicorn[standard]
 
