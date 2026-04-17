@@ -9,7 +9,10 @@ COPY backend/ .
 ENV PYTHONPATH=/app
 
 # Install Python deps
-RUN pip install --no-cache-dir fastapi uvicorn[standard]
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Set PYTHONPATH so Python can resolve the local `nyai` package at /app/nyai/
+ENV PYTHONPATH=/app
 
 # Expose port
 EXPOSE 8000
